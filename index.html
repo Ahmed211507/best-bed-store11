@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Bed | الرئيسية</title>
+    <link rel="stylesheet" href="zsc.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Best <span>Bed</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">الرئيسية</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <section class="intro">
+        <h1>معرض Best Bed للأثاث</h1>
+        <p>تصفح مجموعتنا الفاخرة واضغط على الصورة لمعرفة التفاصيل والطلب</p>
+    </section>
+
+    <div class="container">
+        <h2 class="category-title">ركنات سرير (7,900 ج.م)</h2>
+        <div class="main-grid" id="cornerGrid"></div>
+
+        <h2 class="category-title">كنب سرير (4,800 ج.م)</h2>
+        <div class="main-grid" id="sofaGrid"></div>
+    </div>
+
+    <script>
+        const cornerImages = [
+            'WhatsApp Image 2026-04-13 at 23.42.33 (1).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.33 (2).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.33.jpeg', 'WhatsApp Image 2026-04-13 at 23.42.34 (1).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.34.jpeg', 'WhatsApp Image 2026-04-13 at 23.42.35 (1).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.35.jpeg', 'WhatsApp Image 2026-04-13 at 23.42.36 (1).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.36.jpeg', 'WhatsApp Image 2026-04-13 at 23.42.37.jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.38 (1).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.38.jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.32.jpeg'
+        ];
+
+        const sofaImages = [
+            'WhatsApp Image 2026-04-13 at 23.42.49 (2).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.49.jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.50 (1).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.50 (2).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.50 (3).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.50.jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.51 (1).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.51 (2).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.51 (3).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.51.jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.52 (1).jpeg', 'WhatsApp Image 2026-04-13 at 23.42.52 (2).jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.52.jpeg', 'WhatsApp Image 2026-04-13 at 23.42.48.jpeg',
+            'WhatsApp Image 2026-04-13 at 23.42.49 (1).jpeg'
+        ];
+
+        function fillGrid(gridId, images, type) {
+            const grid = document.getElementById(gridId);
+            images.forEach(img => {
+                grid.innerHTML += `
+                    <div class="grid-item" onclick="viewProduct('${img}', '${type}')">
+                        <img src="${img}">
+                        <div class="overlay"><span>عرض التفاصيل</span></div>
+                    </div>
+                `;
+            });
+        }
+
+        fillGrid('cornerGrid', cornerImages, 'corner');
+        fillGrid('sofaGrid', sofaImages, 'sofa');
+
+        function viewProduct(imgSrc, type) {
+            localStorage.setItem('selectedImg', imgSrc);
+            localStorage.setItem('productType', type);
+            window.location.href = 'details.html';
+        }
+    </script>
+</body>
+</html>

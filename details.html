@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | Best Bed</title>
+    <link rel="stylesheet" href="zsc.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar"><div class="logo">Best <span>Bed</span></div></nav>
+    <div class="container">
+        <a href="index.html" style="text-decoration:none; color:var(--gold); font-weight:bold;">← العودة للمعرض</a>
+        <div class="details-wrapper" style="display:flex; flex-wrap:wrap; gap:30px; margin-top:20px;">
+            <div style="flex:1.2; min-width:300px;"><img id="mainImg" src="" style="width:100%; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.1);"></div>
+            <div id="specsArea" style="flex:1; min-width:300px;"></div>
+        </div>
+    </div>
+    <script>
+        const imgSrc = localStorage.getItem('selectedImg');
+        const type = localStorage.getItem('productType');
+        document.getElementById('mainImg').src = imgSrc;
+        const specs = document.getElementById('specsArea');
+
+        if(type === 'corner') {
+            specs.innerHTML = `<h1>ركنة سرير 3 قطع</h1><h2 style="color:var(--gold)">7,900 ج.م</h2><ul style="list-style:none; padding:0; line-height:2.5;"><li>📏 <b>المقاس:</b> 240×160 سم</li><li>🧵 <b>القماش:</b> جاجوار قطيفة</li><li>🪵 <b>الخشب:</b> سويدي</li></ul><a href="https://wa.me/201555222735" class="whatsapp-btn">اطلب الآن عبر واتساب</a>`;
+        } else {
+            specs.innerHTML = `<h1>كنبة سرير مودرن</h1><h2 style="color:var(--gold)">4,800 ج.م</h2><ul style="list-style:none; padding:0; line-height:2.5;"><li>📏 <b>المقاس:</b> 210×60 سم</li><li>🪵 <b>الخشب:</b> سويدي متين</li></ul><a href="https://wa.me/201555222735" class="whatsapp-btn">اطلب الآن عبر واتساب</a>`;
+        }
+    </script>
+</body>
+</html>
